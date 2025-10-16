@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Quadratic Equation - Do Minh Nhat</title>
+        <script>
+            function find_roots() {
+                let a=Number(document.getElementById('a').value);
+                let b=Number(document.getElementById('b').value);
+                let c=Number(document.getElementById('c').value);
+                let result;
+                if (a==0) {
+                    if (b==0) {
+                        if (c==0) {result= "Phương trình bậc 1 có vô số nghiệm"}
+                        else {result= "Phương trình bậc 1 vô nghiệm"}
+                    }
+                    else {let x=-c/b;result= `Phương trình bậc 1 có nghiệm x = ${x}`}
+                }
+                else {
+                    let delta=b**2-4*a*c;
+                    if (delta>0) {
+                        let x1=(-b+Math.sqrt(delta))/(2*a);
+                        let x2=(-b-Math.sqrt(delta))/(2*a);
+                        result= `Phương trình có 2 nghiệm thực phân biệt x1 = ${x1} & x2 = ${x2}`;
+                    }
+                    else if (delta==0) {
+                        let x=-b/(2*a);
+                        result= `Phương trình có nghiệm kép x = ${x}`;
+                    }
+                    else {result= "Phương trình có nghiệm phức"}
+                }
+                document.getElementById('result').innerHTML=result
+            }
+        </script>
+        <style>
+            table,td {
+                border: 1px solid dimgray;
+                border-collapse: collapse;
+                width: 400px;
+                padding: 5px;
+                text-align: center;
+            }
+            caption {
+                background-color: mediumaquamarine;
+            }
+            input {
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <form>
+        <table>
+            <caption>The Quadratic Equation</caption>
+            <tr>
+                <td>a</td>
+                <td><input id="a" name="a" type="number"></td>
+            </tr>
+            <tr>
+                <td>b</td>
+                <td><input id="b" name="b" type="number"></td>
+            </tr>
+            <tr>
+                <td>c</td>
+                <td><input id="c" name="c" type="number"></td>
+            </tr>
+            <tr>
+                <td>Result</td>
+                <td><label id="result"></label></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td>
+                    <button type="button"  onclick="find_roots()">Find Solution</button>&nbsp;&nbsp;
+                    <button type="reset">Clear</button>
+                </td>
+            </tr>
+        </table>
+        </form>
+    </body>
+</html>

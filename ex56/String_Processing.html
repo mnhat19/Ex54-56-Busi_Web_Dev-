@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>String Processing - Do Minh Nhat</title>
+        <style>
+            table {
+                width: 50%;
+                border-collapse: collapse;
+                border: 1px solid dimgray;
+            }
+            td {
+                padding: 5px;
+            }
+            button {
+                width: 90%;
+                display: block;
+                margin: 0 auto;
+                height: 30px;
+            }
+            .span-btn {width: 95%;}
+        </style>
+        <script>
+            let storedInput = "";
+
+            function EnterData() {
+                storedInput = document.getElementById("input").value.trim();
+                
+                if (storedInput === "") {
+                    alert("Please enter some text first!");
+                    return;
+                }
+                document.querySelectorAll("button").forEach(btn => {
+                    if (btn.id !== "enterBtn") btn.disabled = false;
+                });
+            }
+            function Upper() {
+                // let txt = document.getElementById('input').value;
+                let txt = storedInput;
+                let result = txt.toUpperCase();
+                document.getElementById('output').value = result;
+            }
+            function Lower() {
+                // let txt = document.getElementById('input').value;
+                let txt = storedInput;
+                let result = txt.toLowerCase();
+                document.getElementById('output').value = result;
+            }
+            // function countUpper() {
+            //     let up=0;
+            //     let txt = document.getElementById('input').value;
+            //     for (var i=0; i<txt.length; i++) {
+            //         if (txt[i]>="A" && txt[i]<="Z") {up++};
+            //     }
+            //     let result = `The number of uppercase characters is ${up}`
+            //     document.getElementById('output').value=result
+            // }
+            // function countLower() {
+            //     let low=0;
+            //     let txt = document.getElementById('input').value;
+            //     for (var i=0; i<txt.length; i++) {
+            //         if (txt[i]>="a" && txt[i]<="z") {low++};
+            //     }
+            //     let result = `The number of lowercase characters is ${low}`
+            //     document.getElementById('output').value=result
+            // }
+            // >>Nhược điểm: Chỉ đếm được bộ chữ Latin, những ngôn ngữ như tiếng Việt, Nga, ... sẽ bị bỏ qua
+            function countUpper() {
+                // let txt = document.getElementById("input").value;
+                let txt = storedInput;
+                let up = 0;
+
+                for (let i of txt) {
+                    if (i.toUpperCase() !== i.toLowerCase()) {
+                        if (i === i.toUpperCase()) {up++};
+                    }
+                }
+                let result = `The number of uppercase characters is ${up}`
+                document.getElementById('output').value=result
+            }
+            function countLower() {
+                // let txt = document.getElementById("input").value;
+                let txt = storedInput;
+                let low = 0;
+
+                for (let i of txt) {
+                    if (i.toUpperCase() !== i.toLowerCase()) {
+                        if (i === i.toLowerCase()) {low++};
+                    }
+                }
+                let result = `The number of lowercase characters is ${low}`
+                document.getElementById('output').value=result
+            }
+            function WordperLine() {
+                // let txt=document.getElementById('input').value.trim();
+                let txt = storedInput;
+                // let words=txt.split(/[^A-Za-zÀ-ỹ]+/);
+                // >>Vấn đề đặt ra, nếu loại bỏ tất cả ký tự đặc biệt (gồm dấu nháy đơn)
+                //Làm sao để đếm được những từ như don't, I'm, ...
+                let words = txt.match(/[A-Za-zÀ-ỹ]+(?:'[A-Za-zÀ-ỹ]+)*/g) || [];
+                let result = words.join('\n');
+                document.getElementById('output').value = result;
+            }
+            
+            function wordCount() {
+                // let txt=document.getElementById('input').value.trim();
+                let txt = storedInput;
+                // let words = txt.split(/[^A-Za-zÀ-ỹ]+/).filter(w => w.length > 0);
+                let words = txt.match(/[A-Za-zÀ-ỹ]+(?:'[A-Za-zÀ-ỹ]+)*/g) || [];
+                let result = `The number of words is ${words.length}`;
+                document.getElementById('output').value = result;
+            }
+            function vowel_consonant() {
+                // let txt=document.getElementById('input').value;
+                let txt = storedInput;
+                let vowels='';
+                let consonants='';
+                for (let i of txt) {
+                    if (!/[A-Za-zÀ-ỹ]/.test(i)) continue;
+                    let base=i.normalize('NFD').replace(/[\u0300-\u036f]/g, "");
+                    if ('AEIOUaeiou'.includes(base)) {vowels+=i}
+                    else {consonants+=i}
+                    }
+                let result = `Vowels: ${vowels} \nConsonants: ${consonants}`;
+                document.getElementById('output').value = result;
+            }
+        </script>
+    </head>
+    <body>
+        <table>
+            <tr>
+                <th colspan="2"><h2>Using String Processing Functions</h2></th>
+            </tr>
+            <tr>
+                <td>
+                    <fieldset>
+                        <legend><h3>Input</h3></legend>
+                        <textarea cols="40" rows="5" id="input"></textarea>
+                    </fieldset>
+                </td>
+                <td>
+                    <fieldset>
+                        <legend><h3>Output</h3></legend>
+                        <textarea cols="40" rows="5" id="output" readonly></textarea>
+                    </fieldset>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" onclick="EnterData()">Enter Data</button>
+                </td>
+                <td>
+                    <button type="button" onclick="countUpper()" disabled>Count number of uppercase characters</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" onclick="Upper()" disabled>Uppercase Display</button>
+                </td>
+                <td>
+                    <button type="button" onclick="WordperLine()" disabled>Output one word per line</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" onclick="Lower()" disabled>Lowercase Display</button>
+                </td>
+                <td>
+                    <button type="button" onclick="wordCount()" disabled>Word Count</button>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <button type="button" onclick="countLower()" disabled>Count number of lowercase characters</button>
+                </td>
+                <td>
+                    <button type="button" onclick="vowel_consonant()" disabled>Print vowels, consonants</button>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <button class="span-btn" type="button" onclick="window.open('https://www.w3schools.com/js/js_string_methods.asp')">
+                        W3C's String Processing Website
+                    </button>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>

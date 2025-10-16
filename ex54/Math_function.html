@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Math function - Do Minh Nhat</title>
+        <script>
+            function find_max(a,b,c) {
+                document.getElementById("idresult").value=Math.max(a,b,c)
+            }
+            function find_min(a,b,c) {
+                document.getElementById("idresult").value=Math.min(a,b,c)
+            }
+            function find_sin(a) {
+                document.getElementById("idresult").value=Math.sin(a)
+            }
+            function find_cos(a) {
+                document.getElementById("idresult").value=Math.cos(a)
+            }
+            function find_ab(a,b) {
+                document.getElementById("idresult").value=Math.pow(a,b)
+            }
+        </script>
+        <style>
+            table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+            text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <form>
+            <table>
+                <tr>
+                    <td>a</td>
+                    <td>
+                        <input name="a" id="ida" type="number">
+                    </td>
+                </tr>
+                <tr>
+                    <td>b</td>
+                    <td>
+                        <input name="b" id="idb" type="number">
+                    </td>
+                </tr>
+                <tr>
+                    <td>c</td>
+                    <td>
+                        <input name="c" id="idc" type="number">
+                    </td>
+                </tr>
+                <tr>
+                    <td>Result</td>
+                    <td>
+                        <input name="result" id="idresult" type="number" readonly>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <input type="button" value="Max" onclick="find_max(ida.value,idb.value,idc.value)">&nbsp;&nbsp;
+                        <input type="button" value="Min" onclick="find_min(ida.value,idb.value,idc.value)">&nbsp;&nbsp;
+                        <input type="button" value="Sin(a)" onclick="find_sin(ida.value)">&nbsp;&nbsp;
+                        <input type="button" value="Cos(a)" onclick="find_cos(ida.value)">&nbsp;&nbsp;
+                        <input type="button" value="a^b" onclick="find_ab(ida.value,idb.value)">&nbsp;&nbsp;
+                    </td>
+                </tr>
+            </table>
+        </form>
+        
+    </body>
+</html>
